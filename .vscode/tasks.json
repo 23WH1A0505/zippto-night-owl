@@ -1,0 +1,167 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Inspect Zippto dataset",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"scripts/inspect_dataset.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Profile Zippto raw data",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"scripts/profile_data.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check analysis packages",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-c",
+				"import importlib.util; print({x: bool(importlib.util.find_spec(x)) for x in ['pandas','numpy','scipy','matplotlib','streamlit','plotly','statsmodels']})"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Inspect Python packages",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"scripts/check_packages.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Inspect duplicate and refund records",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"scripts/profile_data.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Run Zippto analysis",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"scripts/analyze.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Install dashboard requirements",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"pip",
+				"install",
+				"-r",
+				"requirements.txt"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify Streamlit install",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"scripts/check_packages.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Install Streamlit",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"pip",
+				"install",
+				"streamlit>=1.38,<2",
+				"--timeout",
+				"180",
+				"--retries",
+				"1"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Retry dashboard install",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"scripts/install_dashboard.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Run Zippto dashboard",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"streamlit",
+				"run",
+				"dashboard.py",
+				"--server.headless",
+				"true"
+			],
+			"isBackground": true
+		},
+		{
+			"label": "Verify dashboard is running",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"scripts/check_dashboard.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Rebuild Zippto deliverables",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"scripts/analyze.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Run data-cleaning tests",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"unittest",
+				"discover",
+				"-s",
+				"tests",
+				"-v"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Compile dashboard and analysis",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"compileall",
+				"-q",
+				"dashboard.py",
+				"scripts",
+				"tests"
+			],
+			"isBackground": false
+		}
+	]
+}

@@ -1,0 +1,10 @@
+﻿issue,rows_before,rows_after,affected_rows,metric_before,metric_after,fix
+Raw order rows,340249,340249,0,"340,249 raw rows","340,249 raw rows",Loaded every source row.
+Duplicate order rows,340249,336547,3702,"3,702 duplicate rows",0 duplicate order IDs,Deduplicated on order_id after IST normalization; preferred app row where an app/legacy twin existed.
+Non-canonical city values,340249,340249,102359,13 raw spellings,4 canonical cities,"Trimmed/case-normalized city aliases to Bengaluru, Mumbai, Gurugram, or Hyderabad."
+UTC-stamped raw timestamps,340249,340249,102224,"102,224 UTC-stamped rows",0 UTC timestamps left unconverted,Parsed Z timestamps as UTC and converted to IST; naive app timestamps were interpreted as IST.
+Refund ledger rows,336547,326542,10005,"10,128 raw / 10,005 unique refund rows after dedupe","10,005 linked to delivered parent",Kept refunds out of the delivered-order denominator; linked negative refund rows to the delivered parent order by removing -R.
+Test order rows,336547,335647,900,917 raw / 900 unique test rows after dedupe,0 test rows in analytic data,Excluded is_test=true rows.
+Cancelled order rows,336547,327856,8691,"8,793 raw / 8,691 unique cancelled rows",0 cancelled rows in analytic data,Excluded CANCELLED status rows.
+Non-delivered unique rows,336547,316981,19566,"336,547 unique rows after deduplication","316,981 delivered, non-test orders","Excluded REFUNDED ledger rows, CANCELLED rows, and test rows; retained delivered non-test orders only."
+Refund rows without a cleaned delivered parent,10005,10005,0,"10,005 refund rows",0 unmatched refund rows,Refund parents are matched by the order ID with its trailing -R removed.

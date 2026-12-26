@@ -1,0 +1,3 @@
+﻿metric,night_user_n,no_night_user_n,night_user_mean,no_night_user_mean,difference,ci95_low,ci95_high,p_value,interpretation
+Daytime orders per assigned user,8968,33032,3.4391168599464765,3.437303221118915,0.001813638827561359,-0.06943824966175013,0.07306552731687285,0.9602110190431956,Descriptive association only; night users self-select and are not randomized as a cohort.
+Daytime GMV per assigned user,8968,33032,1976.5446788581623,1978.0212672559942,-1.476588397831847,-44.0749800311463,41.12180323548261,0.9458347472318801,Descriptive association only; night users self-select and are not randomized as a cohort.

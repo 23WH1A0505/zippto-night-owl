@@ -1,0 +1,110 @@
+{
+  "city_net_gmv": [
+    {
+      "city": "Bengaluru",
+      "net_gmv": 32123771.74
+    },
+    {
+      "city": "Mumbai",
+      "net_gmv": 29164027.49
+    },
+    {
+      "city": "Gurugram",
+      "net_gmv": 17017372.66
+    },
+    {
+      "city": "Hyderabad",
+      "net_gmv": 16815852.52
+    }
+  ],
+  "period_aov": [
+    {
+      "period": "Night",
+      "aov": 475.07597246361996
+    },
+    {
+      "period": "Day",
+      "aov": 575.3007707278558
+    }
+  ],
+  "on_time": [
+    {
+      "period": "Night",
+      "on_time_pct": 80.31216985311659
+    },
+    {
+      "period": "Day",
+      "on_time_pct": 66.58401612378188
+    }
+  ],
+  "period_margin": [
+    {
+      "period": "Night",
+      "contribution_margin_per_order": -24.363325195106153,
+      "total_contribution_margin": -714893.0511999999,
+      "delivered_orders": 29343
+    },
+    {
+      "period": "Day",
+      "contribution_margin_per_order": 94.88292634312903,
+      "total_contribution_margin": 13699481.5542,
+      "delivered_orders": 144383
+    }
+  ],
+  "city_night_margin": [
+    {
+      "city": "Hyderabad",
+      "night_cm_per_order": -54.673071803991306,
+      "total_night_cm": -276700.4164,
+      "night_orders": 5061
+    },
+    {
+      "city": "Gurugram",
+      "night_cm_per_order": -53.48766978430997,
+      "total_night_cm": -280221.90199999994,
+      "night_orders": 5239
+    },
+    {
+      "city": "Mumbai",
+      "night_cm_per_order": -12.339003098183438,
+      "total_night_cm": -110717.87479999999,
+      "night_orders": 8973
+    },
+    {
+      "city": "Bengaluru",
+      "night_cm_per_order": -4.692438728897716,
+      "total_night_cm": -47252.858,
+      "night_orders": 10070
+    }
+  ],
+  "refund_rate": [
+    {
+      "period": "Night",
+      "refund_rate_pct": 2.718752410706824,
+      "refunded_gmv": 378998.28,
+      "gmv": 13940154.26
+    },
+    {
+      "period": "Day",
+      "refund_rate_pct": 1.8103980846462953,
+      "refunded_gmv": 1503782.75,
+      "gmv": 83063651.18
+    }
+  ],
+  "experiment_night_orders": [
+    {
+      "experiment_group": "control",
+      "assigned_users": 20902,
+      "night_orders": 13589,
+      "night_orders_per_assigned_user": 0.6501291742416994,
+      "lift_pct": 14.854997818945158
+    },
+    {
+      "experiment_group": "free_delivery",
+      "assigned_users": 21098,
+      "night_orders": 15754,
+      "night_orders_per_assigned_user": 0.74670584889563,
+      "lift_pct": 14.854997818945158
+    }
+  ]
+}
